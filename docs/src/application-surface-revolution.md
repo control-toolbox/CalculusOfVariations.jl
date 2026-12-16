@@ -13,7 +13,7 @@ its optimal control version. We minimise the cost integral
 under the dynamical constraint
 
 ```math
-    \dot{x}(t) = u(t), \quad u(t)\in\R,
+    \dot{x}(t) = u(t), \quad u(t)\in\mathbf{R},
 ```
 
 and the limit conditions
@@ -82,16 +82,10 @@ Let us plot some extremals, solutions of this flow. The initial condition $x_0$
 is fixed while we compute some extremals for different values of initial 
 covector $p_0$. We compute some specific initial covectors for a nice plot.
 
-```@raw html
-<article class="docstring">
-<header>
-    <a class="docstring-article-toggle-button fa-solid fa-chevron-right" href="javascript:;" title="Expand docstring"> </a>
-    <span class="docstring-category">Computation of the initial covectors</span>
-</header>
-<section style="display: none;">
-    <div>
-    <pre>
-    <code class="language-julia hljs">using Roots
+::: details Computation of the initial covectors
+
+```julia
+using Roots
 
 # parameters
 tmax = 2
@@ -117,12 +111,14 @@ Np0 = Np0x + Np0t
 condition(z,t,integrator) = z[1] - (xmax+1)
 affect!(integrator) = terminate!(integrator)
 cbt  = ContinuousCallback(condition,affect!)
+# the callback is an option of the integrator: it is given when the flow is built
+ocp_flow_cb = Flow(ocp, u; reltol=1e-10, abstol=1e-10, callback=cbt)
 
 #
 π((x, p)) = x
 
 # we seek the p0 which gives the xs_target at tf = 2
-F(p0) = (π ∘ ocp_flow)(t0, x0, p0, tmax, callback=cbt)
+F(p0) = (π ∘ ocp_flow_cb)(t0, x0, p0, tmax)
 p0s = []
 for i ∈ 1:Np0x
     if i == 1
@@ -136,7 +132,7 @@ for i ∈ 1:Np0x
 end
 
 # we seek the p0 which gives the ts_target at xf = xmax
-G(p0, ts_target) = (π ∘ ocp_flow)(t0, x0, p0, ts_target, callback=cbt) - xmax
+G(p0, ts_target) = (π ∘ ocp_flow_cb)(t0, x0, p0, ts_target) - xmax
 for i ∈ 1:Np0t
     push!(p0s, Roots.find_zero(p0 -> G(p0, ts_target[i]), (p0_tau_2,  0.999)))
     try 
@@ -146,10 +142,10 @@ for i ∈ 1:Np0t
     end
 end
 
-Np0 = length(p0s)</code><button class="copy-button fa-solid fa-copy" aria-label="Copy this code ;opblock" title="Copy"></button></pre></div>
-</section>
-</article>
+Np0 = length(p0s)
 ```
+
+:::
 
 ```@example main
 using Roots # hide
@@ -182,12 +178,13 @@ Np0 = Np0x + Np0t # hide
 condition(z,t,integrator) = z[1] - (xmax+1) # hide
 affect!(integrator) = terminate!(integrator) # hide
 cbt  = ContinuousCallback(condition,affect!) # hide
+ocp_flow_cb = Flow(ocp, u; reltol=1e-10, abstol=1e-10, callback=cbt) # hide
 
 # # hide
 π((x, p)) = x # hide
 
 # we seek the p0 which gives the xs_target at tf = 2 # hide
-F(p0) = (π ∘ ocp_flow)(t0, x0, p0, tmax; callback=cbt) # hide
+F(p0) = (π ∘ ocp_flow_cb)(t0, x0, p0, tmax) # hide
 p0s = [] # hide
 for i ∈ 1:Np0x # hide
     if i == 1 # hide
@@ -205,7 +202,7 @@ for i ∈ 1:Np0x # hide
 end # hide
 
 # we seek the p0 which gives the ts_target at xf = xmax # hide
-G(p0, ts_target) = (π ∘ ocp_flow)(t0, x0, p0, ts_target; callback=cbt) - xmax # hide
+G(p0, ts_target) = (π ∘ ocp_flow_cb)(t0, x0, p0, ts_target) - xmax # hide
 for i ∈ 1:Np0t # hide
     @suppress_err begin # hide
     push!(p0s, Roots.find_zero(p0 -> G(p0, ts_target[i]), (p0_tau_2,  0.999))) # hide
@@ -239,10 +236,12 @@ plt_phase = plot()          # plot (x, p)
 condition(z,t,integrator) = z[1] - (xmax+1)
 affect!(integrator) = terminate!(integrator)
 cbt  = ContinuousCallback(condition,affect!)
+# the callback is an option of the integrator: it is given when the flow is built
+ocp_flow_cb = Flow(ocp, u; reltol=1e-10, abstol=1e-10, callback=cbt)
 
 for p0 ∈ p0s # plot for each p₀ in p0s
 
-    flow_p0 = ocp_flow((t0, tf_), x0, p0; saveat=tspan, callback=cbt)
+    flow_p0 = ocp_flow_cb(tspan, x0, p0)
 
     T = tspan
     X = state(flow_p0).(T)
@@ -315,7 +314,7 @@ labels = ["p₀=-0.9851" , "p₀=0.51265"]
 
 for (p0, label) ∈ zip(p0s, labels) # plot for each p₀ in p0s 
     
-    flow_p0 = ocp_flow((t0, tf), x0, p0; saveat=tspan)
+    flow_p0 = ocp_flow(tspan, x0, p0)
 
     T = tspan
     X = state(flow_p0).(T)
@@ -411,7 +410,7 @@ plot!(plt_conj[1], [tau0], [jacobi_flow(tau0, sol1_p0)]; seriestype=:scatter)
 To conclude on this example, we compute the conjugate locus by using a path following
 algorithm. Define $F(\tau,p₀) = \delta x(\tau,p₀)$ and suppose that the partial 
 derivative $\partial_\tau F(\tau,p₀)$ is invertible, then, by the implicit function 
-theorem the conjugate time is a function of $p₀$. So, since here $p₀\in\R$, we can 
+theorem the conjugate time is a function of $p₀$. So, since here $p₀\in\mathbf{R}$, we can 
 compute them by solving the initial value problem for 
 $p₀ \in [\alpha, \beta]$:
 

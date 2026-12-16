@@ -2,17 +2,17 @@
 
 ## Mathematical formulation
 
-Let consider $\mathcal{I}$ an open interval of $\mathbb{R}$, $\Omega$ an open set of $\mathbb{R}^n$ and 
+Let consider $\mathscr{I}$ an open interval of $\mathbf{R}$, $\Omega$ an open set of $\mathbf{R}^n$ and 
 a continuous application 
 
 ```math
     \begin{array}{rcll}
-        L \colon & \mathcal{I} \times \Omega \times \mathbb{R}^n & \longrightarrow & \mathbb{R} \\
+        L \colon & \mathscr{I} \times \Omega \times \mathbf{R}^n & \longrightarrow & \mathbf{R} \\
                   & (t, x, u) & \longmapsto     & L(t, x, u).
     \end{array}
 ```
 
-We call such an application, a *Lagrangian*. Let $a$ and $b$ be two points of $\mathcal{I}$ such that
+We call such an application, a *Lagrangian*. Let $a$ and $b$ be two points of $\mathscr{I}$ such that
 $a < b$. Let $x(\cdot) \in \mathscr{C}^1([a, b], \Omega)$, that is a continuous function on $[a, b]$,
 valued in $\Omega$, differentiable on $(a, b)$, whom derivative $\dot{x}(\cdot)$ is continuous 
 on $(a, b)$ and can be continuously extended to $[a, b]$. We define the *cost* associated to $x$ as
@@ -38,7 +38,7 @@ This *variational problem* is the most classical in *calculus of variations*. In
 initial and final times are fixed, as well as the extremities.
 
 From the optimal control point of view, the control dynamics is trivial: $\dot{x}(t) = u(t)$, 
-with no constraints on the control, that is $u(t) \in \mathbb{R}^n$. This problem may be formulated
+with no constraints on the control, that is $u(t) \in \mathbf{R}^n$. This problem may be formulated
 as
 
 ```math
@@ -46,7 +46,7 @@ as
     \begin{array}{l}
         \displaystyle \min\, J(x, u) \coloneqq \displaystyle
         \int_a^b L(t, x(t), u(t)) \, \mathrm{d}t \\[1.0em]
-        \dot{x}(t)  =  \displaystyle u(t), \quad  u(t) \in \R^n, 
+        \dot{x}(t)  =  \displaystyle u(t), \quad  u(t) \in \mathbf{R}^n, 
         \quad t \in [a, b]
         \text{ a.e.}, \\[1.0em]
         x(a)=A, \quad x(b)=B,
@@ -64,56 +64,36 @@ You may find an example of such a problem [here](@ref catenoid).
 ```@setup main
 using Pkg
 using InteractiveUtils
-using Markdown
-
-# Download links for the benchmark environment
-function _downloads_toml(DIR)
-    link_manifest = joinpath("assets", DIR, "Manifest.toml")
-    link_project = joinpath("assets", DIR, "Project.toml")
-    return Markdown.parse("""
-    You can download the exact environment used to build this documentation:
-    - 📦 [Project.toml]($link_project) - Package dependencies
-    - 📋 [Manifest.toml]($link_manifest) - Complete dependency tree with versions
-    """)
-end
 ```
 
 ```@example main
-_downloads_toml(".") # hide
+using Markdown # hide
+Markdown.parse(join([ # hide
+    "| Download | Contents |", # hide
+    "| :--- | :--- |", # hide
+    "| [`Project.toml`](assets/Project.toml) | the packages this documentation depends on directly |", # hide
+    "| [`Manifest.toml`](assets/Manifest.toml) | the exact version of every package in the resolved dependency tree |", # hide
+], "\n")) # hide
 ```
 
-```@raw html
-<details style="margin-bottom: 0.5em; margin-top: 1em;"><summary>ℹ️ Version info</summary>
-```
+::: details Environment used to build this documentation
+
+**Julia version and operating system**
 
 ```@example main
 versioninfo() # hide
 ```
 
-```@raw html
-</details>
-```
-
-```@raw html
-<details style="margin-bottom: 0.5em;"><summary>📦 Package status</summary>
-```
+**Direct dependencies**
 
 ```@example main
 Pkg.status() # hide
 ```
 
-```@raw html
-</details>
-```
-
-```@raw html
-<details style="margin-bottom: 0.5em;"><summary>📚 Complete manifest</summary>
-```
+**Full dependency tree**
 
 ```@example main
 Pkg.status(; mode = PKGMODE_MANIFEST) # hide
 ```
 
-```@raw html
-</details>
-```
+:::
