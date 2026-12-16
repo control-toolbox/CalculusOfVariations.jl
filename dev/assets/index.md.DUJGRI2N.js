@@ -32,14 +32,14 @@ import{_ as l,o as C,c as s,j as t,a as e,ao as n}from"./chunks/framework.BRpJb9
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  Official https://julialang.org release</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Platform Info:</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  OS: Linux (x86_64-linux-gnu)</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  CPU: 4 × AMD EPYC 9V74 80-Core Processor</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  CPU: 4 × AMD EPYC 7763 64-Core Processor</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  WORD_SIZE: 64</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  LLVM: libLLVM-18.1.7 (ORCJIT, znver4)</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  GC: Built with stock GC</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Environment:</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  JULIA_PKG_SERVER_REGISTRY_PREFERENCE = eager</span></span></code></pre></div><p><strong>Direct dependencies</strong></p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Status \`~/work/CalculusOfVariations.jl/CalculusOfVariations.jl/docs/Project.toml\`</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [33922b39] CalculusOfVariations v0.3.0 \`~/work/CalculusOfVariations.jl/CalculusOfVariations.jl\`</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [33922b39] CalculusOfVariations v0.4.0 \`~/work/CalculusOfVariations.jl/CalculusOfVariations.jl\`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [e30172f5] Documenter v1.20.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4710194d] DocumenterVitepress v0.3.10</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f6369f11] ForwardDiff v1.5.1</span></span>
@@ -69,7 +69,7 @@ import{_ as l,o as C,c as s,j as t,a as e,ao as n}from"./chunks/framework.BRpJb9
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [34c4fa32] CTModels v0.21.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [32681960] CTParser v0.9.7</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d3e8d392] CTSolvers v0.7.1</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [33922b39] CalculusOfVariations v0.3.0 \`~/work/CalculusOfVariations.jl/CalculusOfVariations.jl\`</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [33922b39] CalculusOfVariations v0.4.0 \`~/work/CalculusOfVariations.jl/CalculusOfVariations.jl\`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d360d2e6] ChainRulesCore v1.27.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [944b1d66] CodecZlib v0.7.9</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [35d6a980] ColorSchemes v3.32.0</span></span>
@@ -187,7 +187,7 @@ import{_ as l,o as C,c as s,j as t,a as e,ao as n}from"./chunks/framework.BRpJb9
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [37e2e3b7] ReverseDiff v1.18.12</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [f2b01f46] Roots v2.3.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [7e49a35a] RuntimeGeneratedFunctions v0.5.27</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0bca4576] SciMLBase v3.59.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0bca4576] SciMLBase v3.59.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [19f34311] SciMLJacobianOperators v0.1.20</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a6db7da4] SciMLLogging v2.1.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c0aeaf25] SciMLOperators v1.30.5</span></span>
